@@ -20,20 +20,24 @@ const Highlights = () => {
     },{dependencies:[isMobile],revertOnUpdate:true});
     return(
         <section id="highlights">
-            <h2>There’s never been a better time to upgrade.</h2>
-            <h3>Here’s what you get with the new MacBook Pro.</h3>
+            <div className='Headline'>There’s never been a better time to upgrade.</div>
+            <div className='SubHeadline'>Here’s what you get with the new MacBook Pro.</div>
 
             <div className="masonry">
                 <div className="left-column">
+                    <div>
                     <div className="laptop">
-                        {/*<img src="/laptop.png" alt="Laptop" />*/}
+                        <img src="/laptop.png" alt="Laptop" />
                         <p className='text-white'>Fly through demanding tasks up to 9.8x faster.</p>
                     </div>
+                    </div>
                     <div>
+                        <div>
                         <img src="/sun.png" alt="Sun" />
                         <p>A stunning <br />
                             Liquid Retina XDR <br/>
                             display.</p>
+                        </div>
                     </div>
                 </div>
                 <div className="right-column">

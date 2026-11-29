@@ -45,6 +45,21 @@ useGSAP(()=>{
 #### 完成主框架后奇奇怪怪的细节问题喵：<br>
 1.你个啥子居然把laptop放大了80倍，同时laptop毫无必要。<br>
 抄教程代码前要动脑子想想。<br>
+2.卡片渐变边框原理：<br>
+```JavaScript
+.apple-gradient::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: -5px;                    /* 比卡片大 5px */
+  border-radius: 24px;
+  z-index: -1;                     /* 垫到卡片背后 */
+  background: linear-gradient(91deg, #0096ff, #bb64ff, #f2416b, #eb7500);
+}
+```
+即在后面垫一张渐变卡片喵，负margin与z-index实现。<br>
+3.background控制小trick:<br>
+background-clip:决定你的背景画到哪里喵。<br>
 
 
 
