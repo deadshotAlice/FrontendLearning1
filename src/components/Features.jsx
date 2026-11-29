@@ -30,7 +30,7 @@ const ModelScroll=()=>{
 
             v.load();
         })
-    });
+    },[]);
     useGSAP(()=>{
         const modelTimeline=gsap.timeline({
             scrollTrigger:{
@@ -44,8 +44,8 @@ const ModelScroll=()=>{
         const timeline=gsap.timeline({
             scrollTrigger:{
                 trigger:'#f-canvas',
-                start: 'top top',
-                end: 'bottom  top',
+                start: 'top center',
+                end: 'bottom 75%',
                 scrub: 1,
             }
         });
@@ -84,9 +84,9 @@ const ModelScroll=()=>{
 const Features = () => {
     return (
     <section id="features">
-        <h2>See it all in a new light.</h2>
+        <div className='Headline'>See it all in a new light.</div>
 
-        <Canvas id="f-canvas" camera={{}}>
+        <Canvas id="f-canvas" style={{height:'100dvh'}} camera={{}}>
             <StudioLights />
             <ambientLight intensity={0.5} />
             <ModelScroll />

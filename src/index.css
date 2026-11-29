@@ -11,6 +11,12 @@ body{
     padding: 0;
     box-sizing: border-box;
 }
+header{
+    top:0;
+    position: sticky;
+    z-index: 10;
+    width: 100%;
+}
 nav{
     display: flex;
     justify-content: space-between;
@@ -300,7 +306,8 @@ button:hover{
     overflow:hidden;
     text-align:center;
     max-width: 800px;
-    margin:0 auto;
+    margin-top:5rem;
+    margin-inline:auto;
 }
 #performance .content{
     margin:0 auto 0;
@@ -342,20 +349,20 @@ button:hover{
     display:flex;
     flex-direction:row;
     justify-content: space-between;
-    gap:1.5rem;
+    gap:2.5rem;
 }
 #highlights .Headline{
     margin:0 auto;
     color:white;
     text-align:center;
-    font-size:32px;
+    font-size:54px;
     font-weight:bold;
 }
 #highlights .SubHeadline{
     margin:0 auto;
     color:white;
     text-align: center;
-    font-size:24px;
+    font-size:32px;
 
 }
 /*#highlights .masonry .laptop img{*/
@@ -497,6 +504,43 @@ button:hover{
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+#highlights p{
+    color:white;
+}
+#highlights span{
+    color:white;
+}
+
+#features{
+    position:relative;
+    overflow:hidden;
+    padding-top:3rem;
+}
+#features .Headline{
+    margin-top:3rem;
+    color:white;
+    text-align: center;
+    font-size:48px;
+}
+#features #f-canvas{
+    position:relative;
+    width:100%;
+    /*height:100dvh;*/
+}
+#features .box{
+    position:absolute;
+    translate:none;
+    transform:translateY(3rem);
+    max-width:400px;
+}
+#features .box p{
+    color:grey;
+    font-size:1rem;
+}
+#features .box span{
+    color:white;
+    font-size:1rem;
+}
 
 /*#highlights .left-column{*/
 /*    display:flex;*/
@@ -516,20 +560,7 @@ button:hover{
 /*    opacity:0;*/
 /*    transform: translateY(50px);*/
 /*}*/
-#highlights p{
-    color:white;
-}
-#highlights span{
-    color:white;
-}
-#features{
-    position:relative;
-    overflow:hidden;
-}
-#footer{
-    position:relative;
-    overflow:hidden;
-}
+
 
 /*#showcase .text1 p{*/
 /*    width:100%;*/
@@ -558,6 +589,7 @@ footer{
     display:flex;
     flex-direction:column;
     gap:0.5rem;
+    margin-top:4rem;
 }
 footer .info{
     display:flex;
