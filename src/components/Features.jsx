@@ -11,7 +11,7 @@ import useMacbookStore from "../store/index.js";
 import {useGSAP} from "@gsap/react";
 import gsap from 'gsap';
 
-const ModelScroll=()=>{
+const ModelScroll=({sectionRef})=>{
 
     const isMobile=useMediaQuery({query:'(max-width: 1024px)'});
     const groupRef = useRef(null);
@@ -67,7 +67,7 @@ const ModelScroll=()=>{
 
             .call(() => setTexture('/videos/feature-5.mp4'))
             .to('.box5', { opacity: 1, y: 0 })
-    }, []);
+    }, {dependencies:[isMobile],revertOnUpdate:true,scope:sectionRef});
 
 
 
@@ -82,14 +82,15 @@ const ModelScroll=()=>{
 }
 
 const Features = () => {
+    const sectionRef = useRef(null);
     return (
-    <section id="features">
+    <section id="features" ref={sectionRef}>
         <div className='Headline'>See it all in a new light.</div>
 
         <Canvas id="f-canvas" style={{height:'100dvh'}} camera={{}}>
             <StudioLights />
             <ambientLight intensity={0.5} />
-            <ModelScroll />
+            <ModelScroll sectionRef={sectionRef}/>
         </Canvas>
 
         <div className="absolute inset-0">

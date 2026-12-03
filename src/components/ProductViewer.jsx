@@ -1,10 +1,11 @@
 
 import useMacbookStore from '../store/index.js';
 import {Canvas} from '@react-three/fiber';
-import {Box, PresentationControls} from '@react-three/drei';
-import {OrbitControls} from '@react-three/drei'
-import MacbookModel14 from "./models/Macbook-14.jsx";
-import MacbookModel16 from "./models/Macbook-16.jsx";
+import { PresentationControls} from '@react-three/drei';
+// import {Box} from '@react-three/drei';
+// import {OrbitControls} from '@react-three/drei'
+// import MacbookModel14 from "./models/Macbook-14.jsx";
+// import MacbookModel16 from "./models/Macbook-16.jsx";
 import StudioLights from "./models/three/StudioLights.jsx";
 import ModelSwitcher from "./models/three/ModelSwitcher.jsx";
 import {useMediaQuery} from "react-responsive";

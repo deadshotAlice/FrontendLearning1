@@ -2,13 +2,15 @@
 import {gsap} from 'gsap';
 import {useGSAP} from "@gsap/react";
 import {useMediaQuery} from "react-responsive";
+import {useRef} from "react";
 
 const Highlights = () => {
     const isMobile=useMediaQuery({query:'(max-width: 1024px)'});
+    const sectionRef = useRef(null);
     useGSAP(()=>{
         gsap.to(['.left-column','.right-column'], {
             scrollTrigger:{
-                trigger:'#highlights',
+                trigger:sectionRef.current,
                 start:isMobile?'bottom bottom':'top center',
             },
             y:0,
@@ -17,9 +19,9 @@ const Highlights = () => {
             duration: 1,
             ease: 'power1.inOut'
         });
-    },{dependencies:[isMobile],revertOnUpdate:true});
+    },{dependencies:[isMobile],revertOnUpdate:true,scope:sectionRef});
     return(
-        <section id="highlights">
+        <section id="highlights" ref={sectionRef}>
             <div className='Headline'>There’s never been a better time to upgrade.</div>
             <div className='SubHeadline'>Here’s what you get with the new MacBook Pro.</div>
 

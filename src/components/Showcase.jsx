@@ -2,13 +2,15 @@
 import {gsap} from 'gsap';
 import {useGSAP} from "@gsap/react";
 import {useMediaQuery} from "react-responsive";
+import {useRef} from "react";
 const Showcase = () => {
     const isTablet=useMediaQuery({query:'(max-width: 1024px)'});
+    const sectionRef = useRef(null);
     useGSAP(()=>{
         if(!isTablet){
             const timeline=gsap.timeline({
                 scrollTrigger:{
-                    trigger:'#showcase',
+                    trigger:sectionRef.current,
                     start:'top top',
                     end:'bottom top',
                     scrub:true,
@@ -19,9 +21,9 @@ const Showcase = () => {
                 transform:'scale(1.05)',})
                 .to('.content',{opacity:1,y:0,ease:'power1.in'});
         }
-    },{ dependencies: [isTablet], revertOnUpdate: true });
+    },{ dependencies: [isTablet], revertOnUpdate: true ,scope: sectionRef});
     return (
-        <section id="showcase">
+        <section id="showcase" ref={sectionRef}>
             <div className='media'>
                 <video src="/videos/game.mp4" loop muted autoPlay playsInline />
                 <div className="mask">
@@ -32,7 +34,7 @@ const Showcase = () => {
             <div className="content1">
                 <div className="wrapper">
                     <div className="text1">
-                        <marker>Rocket Chip</marker>
+                        <span>Rocket Chip</span>
                     </div>
                     <div className="text2">
                         <p>
