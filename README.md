@@ -17,4 +17,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## <mark>要学的东西怎么这么多喵(ↀᴥↀ)。下辈子再也不写程序了，写小说。</mark>
 没救了，写得像个苹果盗版网站。<br>
-大佬的github地址：https://github.com/adrianhajdin/gsap_macbook_landing.git
+感谢JavaScript Mastery大佬！学到了很多东西。<br>
+原项目的github地址：https://github.com/adrianhajdin/gsap_macbook_landing.git<br>
+本项目仅用于学习用途。<br>
