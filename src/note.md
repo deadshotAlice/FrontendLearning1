@@ -41,9 +41,18 @@ useGSAP(()=>{
 分清groupRef和sectionRef,不是随随便便写个Ref就可以的喵，groupRef是Fiber的3D对象引用，sectionRef是搞模块的钩子，保险，两码事。<br>
 对于Features这样套两个组件的情况，html里也要套两次喵，如下所示：
 ```JavaScript
-
+const ModelScroll=({sectionRef})=>{}
+    const Features = () => {
+    const sectionRef = useRef(null);}
+    return (
+        <section id="features" ref={sectionRef}>
 ```
-
+13.Features连续淡入的小问题喵:<br>
+如果按常规写法，ScrollTrigger间start和end给的位置可能不够用。<br>
+所以可以给end写个+=3000.简单粗暴的流出3000px用于动画展示喵。<br>
+14.懒加载通用组件:<br>
+如果你以极快的速度往下翻喵，可能会发现各种卡顿问题，如Showcase视频不播放，Features模型显示loading问题喵。<br>
+因此我们需要引入懒加载通用组件喵。到地方了再加载，减小js内存，不然哪哪也弄不好喵。<br>
 #### 奇奇怪怪的小知识喵：<br>
 1.卡片渐变边框原理：<br>
 ```JavaScript

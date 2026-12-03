@@ -36,17 +36,19 @@ const ModelScroll=({sectionRef})=>{
             scrollTrigger:{
                 trigger:'#f-canvas',
                 start: 'top top',
-                end: 'bottom  top',
-                scrub: 1,
+                end: '+=3000',
+                scrub: true,
                 pin: true,
+                invalidateOnRefresh: true,
             }
         });
         const timeline=gsap.timeline({
             scrollTrigger:{
                 trigger:'#f-canvas',
                 start: 'top center',
-                end: 'bottom 75%',
+                end: '+=3000',
                 scrub: 1,
+                invalidateOnRefresh: true,
             }
         });
         if(groupRef.current){
@@ -54,19 +56,19 @@ const ModelScroll=({sectionRef})=>{
         }
         timeline
             .call(() => setTexture('/videos/feature-1.mp4'))
-            .to('.box1', { opacity: 1, y: 0, delay: 1 })
+            .to('.box1', { opacity: 1, y: 0, ease:'none',duration:1})
 
             .call(() => setTexture('/videos/feature-2.mp4'))
-            .to('.box2', { opacity: 1, y: 0 })
+            .to('.box2', { opacity: 1, y: 0 ,ease:'none',duration:1})
 
             .call(() => setTexture('/videos/feature-3.mp4'))
-            .to('.box3', { opacity: 1, y: 0 })
+            .to('.box3', { opacity: 1, y: 0 ,ease:'none',duration:1})
 
             .call(() => setTexture('/videos/feature-4.mp4'))
-            .to('.box4', { opacity: 1, y: 0})
+            .to('.box4', { opacity: 1, y: 0,ease:'none',duration:1})
 
             .call(() => setTexture('/videos/feature-5.mp4'))
-            .to('.box5', { opacity: 1, y: 0 })
+            .to('.box5', { opacity: 1, y: 0 ,ease:'none',duration:1})
     }, {dependencies:[isMobile],revertOnUpdate:true,scope:sectionRef});
 
 
