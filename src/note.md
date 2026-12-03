@@ -1,5 +1,5 @@
 
-### 解决的问题喵：<br>
+### debug日志喵：<br>
 1.3DMacbook过小问题：<br>
 调scale,注意canvas和主盒子高度,canvas样式自带内联style。<br>
 2.3DMacbook显示遮挡：<br>
@@ -31,21 +31,21 @@ useGSAP(()=>{
 有经验的佬佬可以fork我的“解决视频重复实现并修复排版喵”版面瞅一瞅，当时还没那么石山。<br>
 9.Performance字体图片动画不显示问题：<br>
 我的opacity写错了……要是scroll的话，不能太靠下。<br>
-
 10.gsap.to不显示问题：<br>
 注意css设置初始样式。<br>
-
-11.features不好写，理清逻辑喵:<br>
-先用ModelScroll,
-
-12.为什么features有两个return?<br>
+11.为什么features有两个return?<br>
 因为你同时定义了两个组件喵，ModelScroll和Features,所以两个return。<br>
 但是要注意，你的ModelScroll是Features的子组件,要放到那个Canvas里面，没必要再去export了。
+12.“GSAP选择器部分使用全局CSS选择器问题喵”：<br>
+板块多的话你的css名难免有重复的，你在底下html写个section,上面整个sectionRef,再trigger一下，你的GSAP就只控制当前section的东西了喵。<br>
+分清groupRef和sectionRef,不是随随便便写个Ref就可以的喵，groupRef是Fiber的3D对象引用，sectionRef是搞模块的钩子，保险，两码事。<br>
+对于Features这样套两个组件的情况，html里也要套两次喵，如下所示：
+```JavaScript
 
-#### 完成主框架后奇奇怪怪的细节问题喵：<br>
-1.你个啥子居然把laptop放大了80倍，同时laptop毫无必要。<br>
-抄教程代码前要动脑子想想。<br>
-2.卡片渐变边框原理：<br>
+```
+
+#### 奇奇怪怪的小知识喵：<br>
+1.卡片渐变边框原理：<br>
 ```JavaScript
 .apple-gradient::before{
   content: "";
@@ -58,7 +58,7 @@ useGSAP(()=>{
 }
 ```
 即在后面垫一张渐变卡片喵，负margin与z-index实现。<br>
-3.background控制小trick:<br>
+2.background控制小trick:<br>
 background-clip:决定你的背景画到哪里喵。<br>
 
 

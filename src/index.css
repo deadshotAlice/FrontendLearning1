@@ -254,7 +254,7 @@ button:hover{
     overflow-wrap: break-word;
     font-size:24px;
 }
-#showcase .content1 .text1 marker{
+#showcase .content1 .text1 span{
     color:white;
     padding-left:3rem;
     font-size:3rem;

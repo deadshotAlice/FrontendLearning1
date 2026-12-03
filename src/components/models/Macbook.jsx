@@ -9,7 +9,7 @@ Title: macbook pro M3 16 inch 2024
 */
 
 import {useGLTF, useVideoTexture} from '@react-three/drei'
-import {useTexture} from '@react-three/drei'
+// import {useTexture} from '@react-three/drei'
 import useMacbookStore from "../../store/index.js";
 import {useEffect} from "react";
 import {noChangeParts} from "../../constants/index.js";
