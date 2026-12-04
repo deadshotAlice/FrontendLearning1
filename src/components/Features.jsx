@@ -1,9 +1,9 @@
 
 import {Canvas} from "@react-three/fiber";
 import StudioLights from "./models/three/StudioLights.jsx";
-import {features, featureSequence} from "../constants/index.js";
+import {features,} from "../constants/index.js";
 import clsx from "clsx";
-import {Suspense, useEffect, useRef} from "react";
+import {Suspense,useRef} from "react";
 import {Html} from "@react-three/drei";
 import MacbookModel from "./models/Macbook.jsx";
 import {useMediaQuery} from "react-responsive";
@@ -16,21 +16,21 @@ const ModelScroll=({sectionRef})=>{
     const isMobile=useMediaQuery({query:'(max-width: 1024px)'});
     const groupRef = useRef(null);
     const { setTexture } = useMacbookStore();
-    useEffect(()=>{
-        featureSequence.forEach((feature)=>{
-            const v = document.createElement('video');
-
-            Object.assign(v, {
-                src: feature.videoPath,
-                muted: true,
-                playsInline: true,
-                preload: 'auto',
-                crossOrigin: 'anonymous',
-            });
-
-            v.load();
-        })
-    },[]);
+    // useEffect(()=>{
+    //     featureSequence.forEach((feature)=>{
+    //         const v = document.createElement('video');
+    //
+    //         Object.assign(v, {
+    //             src: feature.videoPath,
+    //             muted: true,
+    //             playsInline: true,
+    //             preload: 'auto',
+    //             crossOrigin: 'anonymous',
+    //         });
+    //
+    //         v.load();
+    //     })
+    // },[]);
     useGSAP(()=>{
         const modelTimeline=gsap.timeline({
             scrollTrigger:{

@@ -56,6 +56,8 @@ const ModelScroll=({sectionRef})=>{}
 15.定位Features模型loading问题喵：<br>
 这是个有点复杂的问题啊，很难写清楚。<br>
 suspense写烂了，里面套了MacbookModel,Model里又套了个雷霆texture,然后又suspense渲染一遍，就炸了喵。<br>
+分析问题喵：<br>
+Features.jsx:
 ```JavaScript
 useEffect(() => {
   featureSequence.forEach((feature) => {
@@ -69,7 +71,15 @@ useEffect(() => {
   });
 }, []);
 ````
-这是一次预加载。
+这预加载了五个video，甚至连清理函数都没写。<br>
+注意Macbook.jsx！它把setTexture写好了！<br>
+这会导致useVideoTexture一直接受到新的video,Macbook暂停渲染，被一直Suspense。也就是说，同一个视频加载了两次。但浏览器只会用一个。<br>
+分析得出这样的解决方案喵：必须删除预加载。<br>
+同时调整了Macbook的“123”部分，这里负责屏幕表面。<br>
+这里非常令人疑惑。<br>
+按照gpt的说法，屏幕这里123的video是异步加载的，这里我们额外填东西，是为了在加载下一个视频时，保持上一个视频的播放？不然这个异步就会往Suspense的外层跑，就显示loading了喵。
+
+
 渲染很乱，是这样的。
 #### 奇奇怪怪的小知识喵：<br>
 1.卡片渐变边框原理：<br>
