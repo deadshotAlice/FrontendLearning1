@@ -53,6 +53,24 @@ const ModelScroll=({sectionRef})=>{}
 14.懒加载通用组件:<br>
 如果你以极快的速度往下翻喵，可能会发现各种卡顿问题，如Showcase视频不播放，Features模型显示loading问题喵。<br>
 因此我们需要引入懒加载通用组件喵。到地方了再加载，减小js内存，不然哪哪也弄不好喵。<br>
+15.定位Features模型loading问题喵：<br>
+这是个有点复杂的问题啊，很难写清楚。<br>
+suspense写烂了，里面套了MacbookModel,Model里又套了个雷霆texture,然后又suspense渲染一遍，就炸了喵。<br>
+```JavaScript
+useEffect(() => {
+  featureSequence.forEach((feature) => {
+    const v = document.createElement("video");
+    Object.assign(v, {
+      src: feature.videoPath,
+      preload: "auto",
+    });
+
+    v.load();
+  });
+}, []);
+````
+这是一次预加载。
+渲染很乱，是这样的。
 #### 奇奇怪怪的小知识喵：<br>
 1.卡片渐变边框原理：<br>
 ```JavaScript

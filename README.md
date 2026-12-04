@@ -8,7 +8,7 @@
 ### 介绍
 这是个模仿JavaScript Mastery大佬gsap_macbook_landing的小项目喵。<br>
 NavBar,Hero,ProductViewer以及Footer组件更多是按教程搬的，而剩余的组件做出了很多自己的调整。<br>
-技术栈：React,Zustand,Three.js,GSAP,基础CSS,一点点TailwindCSS。<br>
+技术栈：React,Zustand,Three.js,GSAP,CSS3,一点点TailwindCSS。<br>
 大家有兴趣复刻的话可以翻翻我的note.md，也许能减少踩坑。<br>
 ### 亮点
 #### 网页展示效果
@@ -20,7 +20,7 @@ NavBar,Hero,ProductViewer以及Footer组件更多是按教程搬的，而剩余�
 #### 相对原作的改进
 1.原作ProductViewer处首次进入会有14寸Macbook滑出问题，我在这里写了个duration解决。<br>
 2.原作存在一定的卡顿问题，这里使用了懒加载的办法减轻问题。<br>
-3.原作更多利用TailwindCss进行编写，而我用基础CSS遇到了class的重名问题，定义sectionRef解决。<br>
+3.原作更多利用TailwindCSS进行编写，而我用CSS3遇到了class的重名问题，定义sectionRef解决。<br>
 #### 待改进处
 1.该网页并未实现完全的响应式，写得很死。<br>
 2.工程化实现并不足。<br>
